@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Портфоліо — Vorotnikova Sabina</title>
+  <meta name="description" content="Портфоліо фотографа Сабіни Воротнікової: портрет, Love Story, весілля, ART та сімейні зйомки в Одесі.">
+  <link rel="canonical" href="https://vsvorotnikova.github.io/portfolio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ph.vorotnikova">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Портфоліо — Vorotnikova Sabina">
+  <meta property="og:description" content="Портфоліо фотографа Сабіни Воротнікової: портрет, Love Story, весілля, ART та сімейні зйомки в Одесі.">
+  <meta property="og:url" content="https://vsvorotnikova.github.io/portfolio.html">
+  <meta property="og:image" content="https://vsvorotnikova.github.io/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="gf" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.add('js','no-intro');setTimeout(function(){if(!window.__phv)document.documentElement.classList.remove('js')},4000)</script>
+</head>
+<body>
+
+  <header class="hdr" id="hdr">
+    <a class="hdr__brand" href="index.html">ph<b>.</b>vorotnikova</a>
+    <nav class="hdr__nav" aria-label="Головне меню">
+      <a href="index.html#about">Про мене</a>
+      <a href="portfolio.html">Портфоліо</a>
+      <a href="price.html">Прайс</a>
+      <a href="contact.html">Контакти</a>
+    </nav>
+    <a class="hdr__dm" href="https://ig.me/m/ph.vorotnikova" target="_blank" rel="noopener"><i class="ico ico--ig" aria-hidden="true"></i>Написати</a>
+    <button class="hdr__burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span>Меню</span><i></i></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Мобільне меню">
+      <a href="index.html"><em>01</em><span>Головна</span></a>
+      <a href="portfolio.html"><em>02</em><span>Портфоліо</span></a>
+      <a href="price.html"><em>03</em><span>Прайс</span></a>
+      <a href="contact.html"><em>04</em><span>Контакти</span></a>
+    </nav>
+    <div class="menu__cta">
+      <a class="btn btn--solid" href="https://ig.me/m/ph.vorotnikova" target="_blank" rel="noopener"><i class="ico ico--ig" aria-hidden="true"></i>Написати в Direct</a>
+      <a class="link" href="https://t.me/adeya_s" target="_blank" rel="noopener"><i class="ico ico--tg" aria-hidden="true"></i>Telegram</a>
+    </div>
+    <p class="menu__foot">Одеса, Україна</p>
+  </div>
+
+  <main>
+    <section class="phead">
+      <p class="eyebrow" data-reveal>Обрані роботи</p>
+      <h1 class="phead__title" data-split>Портфоліо</h1>
+      <p class="phead__lead" data-reveal style="--d:.25s">Кожна зйомка — окрема історія. Обери настрій, який тобі ближчий, і натисни на кадр, щоб роздивитися його ближче.</p>
+    </section>
+
+    <div class="filters" role="group" aria-label="Фільтр за жанром" data-reveal style="--d:.35s">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">Усі</button>
+      <button class="chip" type="button" data-cat="portrait" aria-pressed="false">Portrait</button>
+      <button class="chip" type="button" data-cat="love" aria-pressed="false">Love Story</button>
+      <button class="chip" type="button" data-cat="wedding" aria-pressed="false">Wedding</button>
+      <button class="chip" type="button" data-cat="art" aria-pressed="false">ART</button>
+      <button class="chip" type="button" data-cat="family" aria-pressed="false">Family</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <section class="cta cta--short">
+      <div class="cta__bg" aria-hidden="true"><img data-photo="h7489" data-parallax="0.12" data-sizes="100vw" alt=""></div>
+      <div class="cta__in">
+        <h2 class="cta__title" data-split>Твоя історія <em>може бути тут</em></h2>
+        <p class="cta__text" data-reveal>Напиши мені — підберемо ідею, локацію та образ саме під тебе.</p>
+        <a class="btn cta__btn" href="https://ig.me/m/ph.vorotnikova" target="_blank" rel="noopener" data-magnetic data-reveal><i class="ico ico--ig" aria-hidden="true"></i><span>Написати<br>в Direct</span></a>
+        <p class="cta__alt" data-reveal><a class="link" href="https://t.me/adeya_s" target="_blank" rel="noopener">або в Telegram <span class="arr">↗</span></a></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото" aria-hidden="true">
+    <button class="lb__close" type="button">Закрити ✕</button>
+    <button class="lb__nav lb__nav--prev" type="button" aria-label="Попереднє фото">←</button>
+    <figure class="lb__fig">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb__nav lb__nav--next" type="button" aria-label="Наступне фото">→</button>
+  </div>
+
+  <footer class="ftr">
+    <div class="ftr__word" aria-hidden="true" data-fit data-fit-k="0.97" data-fit-max="320"><span data-fit-probe>ph.vorotnikova</span></div>
+    <div class="ftr__social">
+      <a class="link" href="https://www.instagram.com/ph.vorotnikova/" target="_blank" rel="noopener"><i class="ico ico--ig" aria-hidden="true"></i>Instagram</a>
+      <a class="link" href="https://t.me/adeya_s" target="_blank" rel="noopener"><i class="ico ico--tg" aria-hidden="true"></i>Telegram</a>
+    </div>
+    <div class="ftr__row">
+      <span>© <span data-year>2026</span> ph.vorotnikova · Одеса</span>
+      <nav aria-label="Нижнє меню">
+        <a href="portfolio.html">Портфоліо</a>
+        <a href="price.html">Прайс</a>
+        <a href="price.html#terms">Умови</a>
+        <a href="contact.html">Контакти</a>
+      </nav>
+      <button class="ftr__top" type="button" data-top>Нагору ↑</button>
+    </div>
+  </footer>
+
+  <a class="fab" href="https://ig.me/m/ph.vorotnikova" target="_blank" rel="noopener"><i class="ico ico--ig" aria-hidden="true"></i>Написати в Direct</a>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
