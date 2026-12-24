@@ -19,32 +19,115 @@
   if (VT) html.classList.add('vt');
 
   /* ------------------------------------------------------------------------
-     Photos. Each one lives in assets/img as <id>-s.jpg (1280 px wide),
-     <id>-m.jpg (1920 px) and <id>-l.jpg (2520 px). To add a photo, put its
-     three files there and add a line below.
+     Photos. Each one lives in assets/img in three widths: <id>-xs.jpg (640 px),
+     <id>-s.jpg (1280 px) and <id>-m.jpg (1920 px). A horizontal photo is marked
+     `wide` and its files are 960, 1920 and 2880 px wide. The first twelve
+     photos also have <id>-l.jpg (2520 px, marked `l`) for full-width backgrounds.
+
+     To add a photo, put its three files there and add a line to its genre
+     below. The order inside a genre is the order on the portfolio page; the
+     "All" view blends the genres evenly (see buildPortfolio).
      ------------------------------------------------------------------------ */
   const IMG = 'assets/img/';
 
   const CATS = { portrait: 'Portrait', love: 'Love Story', wedding: 'Wedding', art: 'ART', family: 'Family' };
 
   const PHOTOS = {
-    fire: { cat: 'art', alt: 'Портрет рудоволосої дівчини крізь полум’я' },
-    h7489: { cat: 'love', alt: 'Пара цілується на заході сонця біля моря' },
-    h2754: { cat: 'portrait', alt: 'Дівчина в ковбойському капелюсі та замшевій куртці' },
-    h2879: { cat: 'family', alt: 'Сімейна фотосесія в осінньому парку' },
+    // ART
+    fire: { cat: 'art', alt: 'Портрет рудоволосої дівчини крізь полум’я', l: true },
+    a8940: { cat: 'art', alt: 'Дівчина в короні з червоною трояндою в губах' },
+    a0954: { cat: 'art', alt: 'Дівчина у вінку й зеленому плащі піднімає ліхтар' },
+    a7639: { cat: 'art', alt: 'Постать у короні під мереживною вуаллю в червоному світлі' },
+    a8804: { cat: 'art', alt: 'Дівчина в чорній сукні на сходах перед кам’яною аркою' },
+    g0491: { cat: 'art', alt: 'Дівчина у вінку з ліхтарем', l: true },
+    a9401: { cat: 'art', alt: 'Наречена під фатою з ножем у теплому світлі' },
+    a7248: { cat: 'art', alt: 'Рудоволоса дівчина зі свічками в темряві' },
+    a0997: { cat: 'art', alt: 'Крупний портрет дівчини у вінку у світлі ліхтаря' },
+    a8914: { cat: 'art', alt: 'Рудоволоса дівчина в чорній сукні на кам’яних сходах, поруч свічки' },
+    a9639: { cat: 'art', alt: 'Дівчина в гримі для горор-зйомки крізь полум’я' },
+    a0267: { cat: 'art', alt: 'Дівчина у вінку з ліхтарем у тумані' },
+    a7315: { cat: 'art', alt: 'Постать у чорній вуалі й короні з канделябром' },
+    a8635: { cat: 'art', alt: 'Маленька постать у чорній сукні на стежці серед темних пагорбів' },
+    a1017: { cat: 'art', alt: 'Дівчина у вінку дивиться вгору у світлі ліхтаря' },
+    a9735: { cat: 'art', alt: 'Дівчина в білому корсеті з ножем біля вогню, горор-зйомка' },
+    a0844: { cat: 'art', alt: 'Дівчина у вінку з ліхтарем у синіх сутінках' },
+    a7762: { cat: 'art', alt: 'Темний натюрморт: червона свічка, ніж і дим' },
+    a9163: { cat: 'art', alt: 'Постать у чорному з ножем над нареченою — постановна горор-зйомка' },
+    a1007: { cat: 'art', alt: 'Обличчя дівчини у вінку в червоному світлі ліхтаря' },
+    a9697: { cat: 'art', alt: 'Дівчина в білому корсеті біля вогню, горор-грим' },
+    a9351: { cat: 'art', alt: 'Наречена у сукні зі слідами бутафорської крові — постановна горор-зйомка' },
+    a9605: { cat: 'art', alt: 'Рудоволоса дівчина в білому корсеті сидить у темряві, горор-грим' },
+    a9338: { cat: 'art', alt: 'Рудоволоса дівчина з ножем у гримі для горор-зйомки' },
+    a9608: { cat: 'art', alt: 'Крупний план рудоволосої дівчини з горор-гримом' },
+
+    // Portrait
+    g6972: { cat: 'portrait', alt: 'Рудоволоса дівчина у білому светрі в лісі', l: true },
+    p2174: { cat: 'portrait', alt: 'Відображення дівчини в овальному дзеркалі' },
+    g2883: { cat: 'portrait', alt: 'Дівчина в ковбойському капелюсі пригорнулася до коня', l: true },
+    g1896: { cat: 'portrait', alt: 'Ніжний портрет дівчини біля вікна', l: true },
+    p7086: { cat: 'portrait', alt: 'Рудоволоса дівчина лежить серед осіннього листя' },
+    a6463: { cat: 'portrait', alt: 'Дівчина серед неонових вогнів атракціонів', l: true },
+    p8466: { cat: 'portrait', alt: 'Чорно-білий портрет дівчини в ковбойському капелюсі біля огорожі' },
+    p1864: { cat: 'portrait', alt: 'Чорно-біле фото: дівчина в корсеті сидить на ліжку біля вікна' },
+    g6990: { cat: 'portrait', alt: 'Крупний портрет рудоволосої дівчини з веснянками', l: true },
+    h2754: { cat: 'portrait', alt: 'Дівчина в ковбойському капелюсі та замшевій куртці', l: true },
+    p2078: { cat: 'portrait', alt: 'Чорно-біле фото: дівчина лежить із трояндою' },
+    p6646: { cat: 'portrait', alt: 'Рудоволоса дівчина у светрі з газетами в лісі' },
+    p8451: { cat: 'portrait', alt: 'Дівчина в ковбойському вбранні біля загону, на передньому плані кінь' },
+
+    // Love Story
+    h7489: { cat: 'love', alt: 'Пара цілується на заході сонця біля моря', l: true },
+    l9920: { cat: 'love', alt: 'Пара в пальтах обіймається на березі моря серед чайок' },
+    l7499: { cat: 'love', alt: 'Пара цілується у морі серед каміння' },
+    l7245: { cat: 'love', alt: 'Освідчення на терасі з видом на море' },
+    p7578: { cat: 'love', alt: 'Пара гуляє вздовж моря', l: true },
+    l9914: { cat: 'love', alt: 'Чорно-біле фото: хлопець підхопив дівчину на руки на пляжі, навколо чайки' },
+    l7483: { cat: 'love', alt: 'Пара обіймається на камені й дивиться на сонце над морем' },
+    l7239: { cat: 'love', alt: 'Каблучка в червоній коробочці біля букета троянд' },
+    l7551: { cat: 'love', alt: 'Пара цілується на березі моря на тлі сонця над обрієм' },
+    l7389: { cat: 'love', alt: 'Пара цілується серед скель' },
+
+    // Wedding
     // lift: the subject stands low in the frame, so on phones the hero moves this photo up (see .is-lifted)
-    h7961: { cat: 'wedding', alt: 'Наречені в арці старовинної будівлі', lift: true },
-    a6463: { cat: 'portrait', alt: 'Дівчина серед неонових вогнів атракціонів' },
-    g1896: { cat: 'portrait', alt: 'Ніжний портрет дівчини біля вікна' },
-    g0491: { cat: 'art', alt: 'Дівчина у вінку з ліхтарем' },
-    g2883: { cat: 'portrait', alt: 'Дівчина в капелюсі поруч із конем' },
-    g6972: { cat: 'portrait', alt: 'Рудоволоса дівчина у білому светрі в лісі' },
-    g6990: { cat: 'portrait', alt: 'Крупний портрет рудоволосої дівчини з веснянками' },
-    p7578: { cat: 'love', alt: 'Пара гуляє вздовж моря' },
+    h7961: { cat: 'wedding', alt: 'Наречені в арці старовинної будівлі', lift: true, l: true },
+    w4110: { cat: 'wedding', alt: 'Наречена з розвіяною фатою і наречений біля старовинної будівлі' },
+    w8443: { cat: 'wedding', alt: 'Чорно-біле фото: наречені під фатою' },
+    w8503: { cat: 'wedding', alt: 'Наречені біля фонтана на тлі старовинної будівлі' },
+    w4132: { cat: 'wedding', alt: 'Чорно-біле фото: поцілунок наречених під фатою' },
+    w7964: { cat: 'wedding', alt: 'Наречений цілує наречену в щоку на темному тлі' },
+    w3976: { cat: 'wedding', alt: 'Наречена з букетом і наречений у міському сквері' },
+    w8215: { cat: 'wedding', alt: 'Чорно-біле фото: наречена з букетом на сходах старовинної будівлі' },
+    w8030: { cat: 'wedding', alt: 'Наречена обіймає нареченого в осінньому парку' },
+    w4503: { cat: 'wedding', alt: 'Чорно-біле фото: наречена пригорнулася до нареченого' },
+    w4099: { cat: 'wedding', alt: 'Наречена з букетом озирається через плече, позаду наречений' },
+    w7925: { cat: 'wedding', alt: 'Чорно-біле фото: наречені дивляться одне на одного, на передньому плані букет' },
+    w4127: { cat: 'wedding', alt: 'Чорно-біле фото: наречена обіймає нареченого, тримаючи букет' },
+    w8184: { cat: 'wedding', alt: 'Наречені обіймаються на сходах, вид згори', wide: true },
+
+    // Family
+    h2879: { cat: 'family', alt: 'Сімейна фотосесія в осінньому парку', l: true },
+    f2803: { cat: 'family', alt: 'Малюк на руках у батьків тягнеться до жовтого листка' },
+    f7436: { cat: 'family', alt: 'Сімейний пікнік на березі моря на світанку' },
+    f7977: { cat: 'family', alt: 'Мама пригортає малюка' },
+    f2894: { cat: 'family', alt: 'Малюк на плечах у тата, мама поруч, осінній парк' },
+    f7900: { cat: 'family', alt: 'Руки пари тримають дитячі пінетки на тлі моря' },
+    f7733: { cat: 'family', alt: 'Сім’я з трьома дітьми на березі моря' },
+    f2755: { cat: 'family', alt: 'Усміхнена дитина у в’язаній шапці серед осіннього листя' },
+    f7894: { cat: 'family', alt: 'Пара в очікуванні дитини на пляжі на заході сонця' },
+    f2976: { cat: 'family', alt: 'Малюк грається з опалим листям' },
+    f7906: { cat: 'family', alt: 'Жінка обіймає чоловіка, тримаючи пінетки та знімок УЗД' },
+    f2831: { cat: 'family', alt: 'Батьки граються з дитиною в осінньому парку' },
+    f7737: { cat: 'family', alt: 'Хлопчик на березі моря' },
+    f2504: { cat: 'family', alt: 'Малюк задуває свічку «2» на шоколадному пончику' },
+    f7903: { cat: 'family', alt: 'Пінетки та знімок УЗД на піску, пара на тлі моря' },
   };
 
   const url = (id, size = 's') => IMG + id + '-' + size + '.jpg';
-  const srcset = (id) => `${url(id, 's')} 1280w, ${url(id, 'm')} 1920w, ${url(id, 'l')} 2520w`;
+  const srcset = (id) => {
+    const p = PHOTOS[id];
+    const w = p.wide ? [960, 1920, 2880] : [640, 1280, 1920];
+    return `${url(id, 'xs')} ${w[0]}w, ${url(id, 's')} ${w[1]}w, ${url(id, 'm')} ${w[2]}w` + (p.l ? `, ${url(id, 'l')} 2520w` : '');
+  };
 
   function hydrate(root = document) {
     $$('img[data-photo]', root).forEach((img) => {
@@ -567,7 +650,14 @@
   function buildPortfolio() {
     const grid = $('#grid');
     if (!grid) return;
-    const order = ['fire', 'g6972', 'h7489', 'g1896', 'h7961', 'g0491', 'a6463', 'p7578', 'h2754', 'g6990', 'h2879', 'g2883'];
+    // Each genre keeps its own order from PHOTOS; the genres are spread evenly over the page,
+    // so a genre with many photos does not push the others to the bottom.
+    const sets = {};
+    Object.keys(PHOTOS).forEach((id) => { (sets[PHOTOS[id].cat] = sets[PHOTOS[id].cat] || []).push(id); });
+    const order = Object.values(sets)
+      .flatMap((ids) => ids.map((id, i) => [(i + 0.5) / ids.length, id]))
+      .sort((a, b) => a[0] - b[0])
+      .map((x) => x[1]);
     order.forEach((id, i) => {
       const fig = document.createElement('figure');
       fig.className = 'ph';
@@ -575,7 +665,9 @@
       fig.dataset.id = id;
       fig.setAttribute('data-reveal', '');
       fig.style.setProperty('--d', (i % 3) * 0.12 + 's');
-      fig.innerHTML = `<button class="ph__btn" type="button" data-cursor="Відкрити" aria-label="Відкрити фото: ${PHOTOS[id].alt}"><img data-photo="${id}" data-sizes="(max-width: 900px) 50vw, 33vw" loading="lazy"></button><figcaption><span>${pad2(i + 1)}</span><span>${CATS[PHOTOS[id].cat]}</span></figcaption>`;
+      // a tile is 2:3 and crops a horizontal photo to its height, so that photo is shown 2.25 times wider than the tile
+      const sizes = PHOTOS[id].wide ? '(max-width: 900px) 113vw, 75vw' : '(max-width: 900px) 50vw, 33vw';
+      fig.innerHTML = `<button class="ph__btn" type="button" data-cursor="Відкрити" aria-label="Відкрити фото: ${PHOTOS[id].alt}"><img data-photo="${id}" data-sizes="${sizes}" loading="lazy"></button><figcaption><span>${pad2(i + 1)}</span><span>${CATS[PHOTOS[id].cat]}</span></figcaption>`;
       grid.appendChild(fig);
     });
     // counters on the chips
@@ -598,7 +690,9 @@
     chips.forEach((ch) => ch.addEventListener('click', () => {
       if (ch.getAttribute('aria-pressed') === 'true') return;
       const cat = ch.dataset.cat;
-      figs.forEach((f) => { f.classList.add('is-in'); f.style.setProperty('--d', '0s'); f.style.viewTransitionName = 'ph-' + f.dataset.id; });
+      // only the tiles on screen (or close to it) take part in the animation: naming all of them is slow on phones
+      const near = (f) => { if (f.hidden) return false; const r = f.getBoundingClientRect(); return r.bottom > -innerHeight * 0.5 && r.top < innerHeight * 1.5; };
+      figs.forEach((f) => { f.classList.add('is-in'); f.style.setProperty('--d', '0s'); f.style.viewTransitionName = near(f) ? 'ph-' + f.dataset.id : ''; });
       const t = transition(() => {
         chips.forEach((c) => c.setAttribute('aria-pressed', String(c === ch)));
         figs.forEach((f) => { f.hidden = !(cat === 'all' || f.dataset.cat === cat); });
@@ -620,12 +714,18 @@
       const id = fig.dataset.id;
       const thumb = $('img', fig);
       lbImg.removeAttribute('srcset');
-      lbImg.src = quick && thumb.currentSrc ? thumb.currentSrc : url(id, 'm');
+      lbImg.src = quick && thumb.currentSrc ? thumb.currentSrc : url(id, 's');
       lbImg.alt = PHOTOS[id].alt;
       lbCap.textContent = `${pad2(idx + 1)} / ${pad2(list.length)} — ${CATS[PHOTOS[id].cat]}`;
       return id;
     };
-    const upgrade = (id) => { lbImg.sizes = '92vw'; lbImg.srcset = srcset(id); };
+    // The photo fits a 92vw × 84svh box (see .lb__fig img), so its real width is told to the browser:
+    // a vertical photo on a wide screen is much narrower than 92vw and needs a smaller file.
+    const upgrade = (id) => {
+      const ratio = PHOTOS[id].wide ? 3 / 2 : 2 / 3;
+      lbImg.sizes = Math.round(Math.min(innerWidth * 0.92, innerHeight * 0.84 * ratio)) + 'px';
+      lbImg.srcset = srcset(id);
+    };
 
     function open(fig) {
       list = visible();
